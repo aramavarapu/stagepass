@@ -1,0 +1,403 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: StagePass
+meta:
+  id: wrk_ffd88e726fb24c588ae25d2eeb89333b
+  created: 1797537616500
+  modified: 1797537616500
+  description: ""
+collection:
+  - url: http://localhost:8080/api/bookings
+    name: Get all bookings
+    meta:
+      id: req_09d2ea0f4c0b40c484701b786d8c2509
+      created: 1797537663195
+      modified: 1797538341379
+      isPrivate: false
+      description: ""
+      sortKey: -1797537663195
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/bookings
+    name: Post booking
+    meta:
+      id: req_c8186b4db99b443d9fffde7be820b1f9
+      created: 1797537919221
+      modified: 1797538474321
+      isPrivate: false
+      description: ""
+      sortKey: -1797537919221
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "customerName": "Jan de Vries",
+          "customerEmail": "jan@example.com",
+          "concert": {
+            "id": 3
+          },
+          "numberOfTickets": 4,
+          "totalPrice": 260.00,
+          "bookingDate": "2026-10-01"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/artists
+    name: Get all artists
+    meta:
+      id: req_f1aaf99b7f5f42ddba4eb30835dfad1c
+      created: 1797538475412
+      modified: 1797538486602
+      isPrivate: false
+      description: ""
+      sortKey: -1797538475412
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/artists
+    name: Post artist
+    meta:
+      id: req_df4309bb4c874da0aeb8653ea5d5e5d4
+      created: 1797538498877
+      modified: 1797538609432
+      isPrivate: false
+      description: ""
+      sortKey: -1797538498877
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "The Rolling Stones",
+          "genre": "Rock",
+          "bio": "Legendary British rock band formed in London in 1962."
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/venues
+    name: Get all venues
+    meta:
+      id: req_1014ca43f5c1409ab52f1cc804aab0de
+      created: 1797538732780
+      modified: 1797538754706
+      isPrivate: false
+      description: ""
+      sortKey: -1797538732780
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/venues
+    name: Post venue
+    meta:
+      id: req_e567a37cce4b48faa77eee370e827922
+      created: 1797538762492
+      modified: 1797538809930
+      isPrivate: false
+      description: ""
+      sortKey: -1797538762492
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"name": "AFAS Live",
+        		"city": "Amsterdam",
+        		"capacity": 6000
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/concerts
+    name: Get all concerts
+    meta:
+      id: req_ebd1d7ecdf8749d3b3f66a15e56b80b9
+      created: 1797538812315
+      modified: 1797538827804
+      isPrivate: false
+      description: ""
+      sortKey: -1797538812315
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/concerts
+    name: Post concert
+    meta:
+      id: req_b2ae74f4d81244d69eb4c240884718fb
+      created: 1797538832312
+      modified: 1797538923367
+      isPrivate: false
+      description: ""
+      sortKey: -1797538832312
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "title": "Stones Classic Night",
+          "date": "2026-06-15",
+          "artist": {
+            "id": 1
+          }
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/concerts/3
+    name: Get concert 3
+    meta:
+      id: req_50262c5d89c0411fbd50f84a4d52abf0
+      created: 1797539099979
+      modified: 1797539450243
+      isPrivate: false
+      description: ""
+      sortKey: -1797539099979
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/bookings
+    name: Book tickets for concert 3
+    meta:
+      id: req_d39295a7f45644aa82933df02c209cbc
+      created: 1797539135030
+      modified: 1797539428974
+      isPrivate: false
+      description: ""
+      sortKey: -1797539135030
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "customerName": "Test Customer",
+          "customerEmail": "hiworld@example.com",
+          "concert": {
+            "id": 3
+          },
+          "numberOfTickets": 2,
+          "totalPrice": 130.00,
+          "bookingDate": "2026-12-17"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/bookings/1
+    name: Delete booking 1
+    meta:
+      id: req_8a22b5ac377e4dffaa65062be9fc342a
+      created: 1797539607173
+      modified: 1797539722893
+      isPrivate: false
+      description: ""
+      sortKey: -1797539607173
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/artists/4
+    name: Delete artist 4
+    meta:
+      id: req_4d49c0c2ca4e41e6a9dd4ca655b92fb6
+      created: 1797541016652
+      modified: 1797541207668
+      isPrivate: false
+      description: ""
+      sortKey: -1797541016652
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/venues/4
+    name: Delete venue 4
+    meta:
+      id: req_ffdc252d39564287be8fd45e9c9fbafc
+      created: 1797541214219
+      modified: 1797541261000
+      isPrivate: false
+      description: ""
+      sortKey: -1797541214219
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/concerts/1
+    name: Delete concert 1
+    meta:
+      id: req_69afc5f18cfa4e8786f7ed7e8cdc97f9
+      created: 1797541264261
+      modified: 1797541285416
+      isPrivate: false
+      description: ""
+      sortKey: -1797541264261
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/bookings
+    name: Post a booking
+    meta:
+      id: req_78bc31d4cba74b5cac2c31c8fa1e5727
+      created: 1797541451595
+      modified: 1797541495525
+      isPrivate: false
+      description: ""
+      sortKey: -1797541451595
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "customerName": "Test Customer",
+          "customerEmail": "test@example.com",
+          "concert": {
+            "id": 3
+          },
+          "numberOfTickets": 3
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/bookings/concert/3
+    name: Booking details for concert 3
+    meta:
+      id: req_ad959ac3ddc3452db9468305cb3eacef
+      created: 1797544448210
+      modified: 1797545154579
+      isPrivate: false
+      description: ""
+      sortKey: -1797544448210
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/bookings/concert/4
+    name: Booking details for concert 4
+    meta:
+      id: req_38cb33d6125f421696527470959dc93d
+      created: 1797544644735
+      modified: 1797544753612
+      isPrivate: false
+      description: ""
+      sortKey: -1797544644735
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_eb4f4af1c6370d03185fca52b18b745b0c71b05b
+    created: 1797537616507
+    modified: 1797537616507
+    isPrivate: false
