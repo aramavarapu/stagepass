@@ -40,6 +40,7 @@ public class BookingService {
     public Booking createBooking(Booking booking) {
         Concert concert = concertRepository.findById(booking.getConcert().getId())
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
+        concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
         // Compute total price
         booking.setTotalPrice(BigDecimal.ZERO);
@@ -47,6 +48,8 @@ public class BookingService {
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
+
+        concertRepository.save(concert);
 
         return bookingRepository.save(booking);
     }
