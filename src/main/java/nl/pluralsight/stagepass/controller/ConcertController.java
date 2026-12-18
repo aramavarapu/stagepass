@@ -60,4 +60,9 @@ public class ConcertController {
         return concertService.getConcertsByArtist(artistId);
     }
 
+    @GetMapping("/upcoming")
+    public List<Concert> getUpcomingConcerts() {
+        return concertService.getUpcomingConcerts();
+    }
+
 }
