@@ -40,6 +40,11 @@ public class BookingService {
     public Booking createBooking(Booking booking) {
         Concert concert = concertRepository.findById(booking.getConcert().getId())
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
+
+        if (concert.getAvailableSeats() < booking.getNumberOfTickets()) {
+            throw new InsufficientSeatsException("Not enough seats available. Only " + concert.getAvailableSeats() + " seats remaining.");
+        }
+
         concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
         // Compute total price
