@@ -50,5 +50,9 @@ public class ConcertService {
         return false;
     }
 
+    public List<Concert> getConcertsByArtist(Long artistId) {
+        return concertRepository.findByArtistId(artistId);
+    }
+
 
 }

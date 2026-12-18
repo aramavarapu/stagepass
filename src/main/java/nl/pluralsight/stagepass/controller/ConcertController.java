@@ -55,4 +55,9 @@ public class ConcertController {
         return ResponseEntity.notFound().build();
     }
 
+    @GetMapping("/artist/{artistId}")
+    public List<Concert> getConcertsByArtist(@PathVariable Long artistId) {
+        return concertService.getConcertsByArtist(artistId);
+    }
+
 }
