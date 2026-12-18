@@ -2,6 +2,7 @@ package nl.pluralsight.stagepass.controller;
 
 import jakarta.validation.Valid;
 import nl.pluralsight.stagepass.model.Concert;
+import nl.pluralsight.stagepass.model.ConcertSummary;
 import nl.pluralsight.stagepass.service.BookingService;
 import nl.pluralsight.stagepass.service.ConcertService;
 import org.springframework.http.HttpStatus;
@@ -63,6 +64,11 @@ public class ConcertController {
     @GetMapping("/upcoming")
     public List<Concert> getUpcomingConcerts() {
         return concertService.getUpcomingConcerts();
+    }
+
+    @GetMapping("/{id}/summary")
+    public ConcertSummary getConcertSummary(@PathVariable Long id) {
+        return concertService.getConcertSummary(id);
     }
 
 }
